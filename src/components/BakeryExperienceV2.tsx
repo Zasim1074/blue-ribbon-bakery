@@ -342,7 +342,7 @@ export default function BakeryExperience() {
                 src="/images/fruit-celebration-cake.jpg"
                 alt="Fruit-topped celebration cake from the Blue Ribbon Bakery counter"
                 fill
-                priority
+                preload
                 quality={95}
                 sizes="(max-width: 760px) 88vw, 46vw"
               />
