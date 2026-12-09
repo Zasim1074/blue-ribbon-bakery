@@ -1,46 +1,33 @@
 # Blue Ribbon Bakery — Demo
 
-A bespoke bakery storefront demo for Blue Ribbon Bakery, Daryaganj, Old Delhi.
-
-## Stack
-
-- Next.js App Router + TypeScript
-- GSAP + ScrollTrigger for motion
-- CSS 3D transforms for lightweight perspective interactions
-- Lucide icons
-- Local, optimized bakery photographs
+A responsive Next.js storefront concept for Blue Ribbon Bakery, Daryaganj, Old Delhi.
 
 ## Run locally
 
-```bash
-npm install
-npm run dev
-```
+    npm install
+    npm run dev
 
-Open http://localhost:3000.
+## Checks
 
-## Demo behaviour
+    npm run lint
+    npm run build
+    npm run test:smoke
+    npm run test:mobile
 
-- Responsive editorial-style bakery storefront
-- Product filters for cakes, biscuits and counter selections
-- Product-to-order fly animation
-- Live order slip with quantity controls
-- WhatsApp enquiry message builder
-- Scroll-triggered section reveals and subtle 3D tilt
+## Experience
 
-This is a front-end demo. Product availability and pricing are intentionally confirmed by the bakery over WhatsApp; no prices or checkout processing are fabricated.
+- Scroll-scrubbed 3D parallax: headline and cake move in opposing directions, with a directional orbit around the original cake photograph
+- Responsive story, product counter, order slip and visit sections
+- Product quick-view dialog with four close-up crops per item, custom request notes, quantity control and WhatsApp enquiry
+- Cart image-flight animation and animated quantity feedback
+- Reduced-motion support and mobile layout
 
-## Image provenance
+## Photography and product facts
 
-The photographs in `public/images` are genuine Blue Ribbon-branded bakery photographs sourced from the public Daryaganj Magicpin gallery:
-https://magicpin.in/New-Delhi/Daryaganj/Restaurant/Blue-Ribbon-Bakers-and-Confectioners/store/2c1c87/photos
+The product photographs and their gallery crops are based on the bakery reference photographs in public/images. Each four-image gallery is made from crops of the corresponding original photograph; these are not four separately shot angles. The clean storefront image is an AI-assisted enhancement based on the bakery reference photo. Verify the signage and image with the bakery owner before public commercial use.
 
-That gallery is listed under Blue Ribbon Bakers & Confectioners; it is not independently verified as the exact Ansari Road Google profile shown in the reference screenshot. The images were locally resized and compressed for this concept. Before production handover, confirm with the owner that these photographs depict the intended outlet and obtain permission to reuse them. Prefer owner-supplied originals and an approved logo.
+The bakery has not supplied verified ingredient lists, allergen information, prices, tasting notes or customer reviews for this demo. The product dialog clearly asks customers to confirm these details directly rather than inventing them.
 
-## Business details used in this demo
+## Netlify
 
-- Name: Blue Ribbon Bakery
-- Location: Ansari Road, Daryaganj, Old Delhi, New Delhi 110002
-- Phone / WhatsApp: +91 96678 60309
-
-Verify contact details, exact address, product names and opening hours with the owner before launch.
+The project is configured for Netlify's automatic Next.js runtime. Run netlify deploy for a draft deploy or netlify deploy --prod after linking the site.
