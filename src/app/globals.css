@@ -151,7 +151,7 @@ img { display: block; }
 .text-link--dark { margin-top: 12px; }
 .hero__footnote { display: flex; align-items: center; gap: 12px; margin-top: 74px; color: #8b7566; font-family: var(--serif); font-size: 17px; font-style: italic; }
 .hero__footnote-line { width: 36px; height: 1px; background: var(--gold); }
-.hero__visual { position: relative; justify-self: end; width: min(100%, 550px); padding: 10px 0 34px; }
+.hero__visual { position: relative; justify-self: end; width: min(100%, 600px); padding: 10px 0 34px; }
 .hero-stage {
   --tilt-x: 0deg; --tilt-y: 0deg; position: relative; width: 100%; aspect-ratio: .91;
   perspective: 1300px; transform-style: preserve-3d;
@@ -1363,4 +1363,18 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
   .hero { min-height: auto; }
   .hero-stage { transform: none !important; }
   .hero-stage__image { transform: none !important; }
+}
+
+
+/* Match the supplied desktop reference: top location ribbon and a spacious, still hero. */
+@media (min-width: 761px) {
+  .hero {
+    min-height: min(810px, calc(100svh - 118px));
+  }
+  .hero__copy {
+    transform: translateY(25px);
+  }
+  .hero__visual {
+    width: min(100%, 600px);
+  }
 }

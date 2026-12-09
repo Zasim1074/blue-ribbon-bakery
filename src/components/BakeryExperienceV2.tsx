@@ -298,6 +298,13 @@ export default function BakeryExperience() {
 
   return (
     <main ref={rootRef} className="bakery-site">
+      <div className="announcement" aria-label="Bakery location">
+        <span className="announcement__dot" aria-hidden="true" />
+        <span>Fresh from the counter</span>
+        <span className="announcement__divider" aria-hidden="true">✳</span>
+        <span>Daryaganj, Old Delhi</span>
+        <a href="#visit">Find the bakery <ArrowUpRight size={12} /></a>
+      </div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Blue Ribbon Bakery home">
           <span className="brand__mark" aria-hidden="true"><span /><span /></span>
