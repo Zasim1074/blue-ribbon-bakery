@@ -1254,8 +1254,8 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
   border-color: var(--gold);
   scale: 1.06;
 }
-.product-dialog__product-nav--prev { left: -58px; }
-.product-dialog__product-nav--next { right: -58px; }
+.product-dialog__product-nav--prev { left: -64px; }
+.product-dialog__product-nav--next { right: -64px; }
 
 /* The image carousel controls are deliberately quieter than product navigation. */
 .product-modal__arrow {
@@ -1306,7 +1306,7 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
 }
 .story-section__image img {
   object-fit: cover !important;
-  object-position: 50% 39% !important;
+  object-position: 50% 50% !important;
 }
 .story-section__image-note {
   left: 18px;
@@ -1326,11 +1326,41 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
     aspect-ratio: 1.08 / 1;
     border-radius: 18px;
   }
-  .story-section__image img { object-position: 50% 39% !important; }
+  .story-section__image img { object-position: 50% 50% !important; }
   .story-section__image-note {
     left: 12px;
     bottom: -19px;
     max-width: calc(100% - 24px);
     font-size: 12px;
   }
+}
+
+/* Static reference-matched homepage hero: no scroll or pointer-driven transforms. */
+.hero {
+  min-height: min(760px, calc(100svh - 118px));
+  background: linear-gradient(112deg, #F6EDDF 0%, #F1E5D5 58%, #EDE0D0 100%);
+}
+.hero__copy { max-width: 610px; }
+.hero h1 { line-height: .82; }
+.hero-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: none !important;
+  perspective: none;
+  transition: none !important;
+  will-change: auto;
+}
+.hero-stage__image {
+  transform: none !important;
+  border-radius: 48% 48% 18px 18px;
+}
+.hero-stage__label { transform: rotate(-5deg); }
+.hero-stage__stamp { transform: rotate(8deg); }
+.hero-title-line { transform: none !important; will-change: auto; }
+.hero-motion-arrows, .hero__scroll { display: none !important; }
+.hero-orbit { transform: rotate(-17deg); }
+@media (max-width: 760px) {
+  .hero { min-height: auto; }
+  .hero-stage { transform: none !important; }
+  .hero-stage__image { transform: none !important; }
 }

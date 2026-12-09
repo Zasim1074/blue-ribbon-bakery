@@ -1,15 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronLeft, ChevronRight, Clock3, MapPin,
   Minus, Plus, ShoppingBag, Sparkles, X,
 } from "lucide-react";
 import { gsap } from "gsap";
 import Lenis from "lenis";
-
-
 type Product = {
   id: string;
   name: string;
@@ -157,11 +155,6 @@ export default function BakeryExperience() {
           );
         });
 
-        gsap.to(".hero-orbit", {
-          rotate: 45,
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "+=700", scrub: 1 },
-        });
-
         gsap.to(".story-section__image", {
           yPercent: -9, rotateY: -7, rotateX: 2,
           scrollTrigger: { trigger: ".story-section", start: "top bottom", end: "bottom top", scrub: 1 },
@@ -184,11 +177,13 @@ export default function BakeryExperience() {
             scrollTrigger: { trigger: image.closest(".product-card"), start: "top bottom", end: "bottom top", scrub: 1 },
           });
         });
-        gsap.to(".hero-spark", { y: -12, rotate: 9, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
-        ScrollTrigger.create({
-          trigger: document.body, start: "top top", end: "bottom bottom",
-          onUpdate: (self) => gsap.set(".scroll-progress", { scaleX: self.progress }),
+        gsap.utils.toArray<HTMLElement>(".product-card").forEach((card) => {
+          gsap.fromTo(card, { y: 42, rotateX: 5, transformPerspective: 1000 }, {
+            y: 0, rotateX: 0, ease: "none",
+            scrollTrigger: { trigger: card, start: "top 94%", end: "top 54%", scrub: 0.8 },
+          });
         });
+        gsap.to(".hero-spark", { y: -12, rotate: 9, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
         requestAnimationFrame(() => ScrollTrigger.refresh());
       }, rootRef);
     };
@@ -301,22 +296,8 @@ export default function BakeryExperience() {
   const openOrder = () => orderPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   const closeMenu = () => setMobileMenuOpen(false);
 
-  const handleTilt = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    event.currentTarget.style.setProperty("--tilt-x", ((0.5 - y) * 7) + "deg");
-    event.currentTarget.style.setProperty("--tilt-y", ((x - 0.5) * 9) + "deg");
-  };
-  const resetTilt = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--tilt-x", "0deg");
-    event.currentTarget.style.setProperty("--tilt-y", "0deg");
-  };
-
   return (
     <main ref={rootRef} className="bakery-site">
-      <div className="scroll-progress" aria-hidden="true" />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Blue Ribbon Bakery home">
           <span className="brand__mark" aria-hidden="true"><span /><span /></span>
@@ -344,7 +325,7 @@ export default function BakeryExperience() {
         <div className="hero__grain" aria-hidden="true" />
         <div className="hero__copy">
           <p className="eyebrow"><span /> A neighbourhood bakery, with a little extra love</p>
-          <h1><span className="hero-title-line hero-title-line--one">Good things</span><span className="hero-title-line hero-title-line--two">come <em>layered.</em></span></h1>
+          <h1><span className="hero-title-line hero-title-line--one">Good things</span><span className="hero-title-line">come</span><span className="hero-title-line hero-title-line--two"><em>layered.</em></span></h1>
           <p className="hero__description">Cakes for the big moments. Biscuits for the everyday ones. A familiar stop for something sweet in the heart of Daryaganj.</p>
           <div className="hero__actions">
             <a className="button button--dark" href="#menu">Explore the counter <ArrowUpRight size={15} /></a>
@@ -354,28 +335,24 @@ export default function BakeryExperience() {
         </div>
         <div className="hero__visual">
           <div className="hero-orbit" aria-hidden="true"><span className="hero-orbit__dot" /><span className="hero-orbit__star">✳</span></div>
-          <div className="hero-stage" onPointerMove={handleTilt} onPointerLeave={resetTilt}>
+          <div className="hero-stage">
             <div className="hero-stage__backdrop" />
             <div className="hero-stage__image">
-              <Image src="/images/fruit-celebration-cake.jpg" alt="Fruit-topped celebration cake from Blue Ribbon Bakery" fill priority sizes="(max-width: 800px) 86vw, 46vw" />
+              <Image
+                src="/images/fruit-celebration-cake.jpg"
+                alt="Fruit-topped celebration cake from the Blue Ribbon Bakery counter"
+                fill
+                priority
+                quality={95}
+                sizes="(max-width: 760px) 88vw, 46vw"
+              />
             </div>
             <div className="hero-stage__label"><span className="hero-stage__label-star">✳</span><span>Something<br />to celebrate</span></div>
             <div className="hero-stage__stamp"><span>BLUE RIBBON</span><strong>Made<br />with care</strong><i>✳</i></div>
           </div>
-          <svg className="hero-motion-arrows" viewBox="0 0 600 600" aria-hidden="true">
-            <defs>
-              <marker id="hero-arrow-tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8" fill="none" stroke="#B85E43" strokeWidth="1.4" />
-              </marker>
-            </defs>
-            <path d="M88 180 C130 66 282 38 390 90" markerEnd="url(#hero-arrow-tip)" />
-            <path d="M485 150 C560 245 550 372 475 440" markerEnd="url(#hero-arrow-tip)" />
-            <path d="M410 520 C290 570 160 520 118 430" markerEnd="url(#hero-arrow-tip)" />
-          </svg>
           <div className="hero-spark" aria-hidden="true">✳</div>
           <div className="hero__image-caption"><span>01 / THE CELEBRATION CAKE</span><span>From our counter</span></div>
         </div>
-        <a className="hero__scroll" href="#story" aria-label="Scroll to discover"><span>Scroll to discover</span><ArrowDown size={15} /></a>
       </section>
 
       <section className="intro-strip" aria-label="Bakery highlights">
@@ -387,7 +364,7 @@ export default function BakeryExperience() {
 
       <section className="story-section section-pad" id="story">
         <div className="story-section__image-wrap reveal">
-          <div className="story-section__image"><Image src="/images/blue-ribbon-storefront-wide.jpg" alt="Blue Ribbon Bakery's blue storefront and cake display, framed without the street foreground" fill sizes="(max-width: 800px) 90vw, 42vw" /></div>
+          <div className="story-section__image"><Image src="/images/blue-ribbon-storefront-brand.jpg" alt="Blue Ribbon Bakery's blue storefront and cake display, framed without the street foreground" fill sizes="(max-width: 800px) 90vw, 42vw" /></div>
           <span className="story-section__image-note">A familiar blue sign in Daryaganj</span><span className="story-section__seal">✳</span>
         </div>
         <div className="story-section__copy reveal">
@@ -511,7 +488,7 @@ export default function BakeryExperience() {
           <span>Daryaganj, Old Delhi</span>
         </div>
         <a className="brand brand--footer" href="#home"><span className="brand__mark" aria-hidden="true"><span /><span /></span><span className="brand__wordmark"><strong>Blue Ribbon</strong><small>BAKERY · DARYAGANJ</small></span></a>
-        <span className="site-footer__copyright">© 2026 Blue Ribbon Bakery. Concept website preview.</span>
+        <span className="site-footer__copyright">© 2026 Blue Ribbon Bakery · Daryaganj, Old Delhi.</span>
         <a className="site-footer__top" href="#home">Back to top <ArrowUpRight size={13} /></a>
       </footer>
 
@@ -565,8 +542,6 @@ export default function BakeryExperience() {
                   <button className="product-modal__zoom-trigger" type="button" onClick={() => { setLightboxZoom(1); setLightboxOpen(true); }} aria-label="Open full-size product photo">
                     <Image src={selectedProduct.gallery[activeImage]} alt={selectedProduct.name + " — photo " + (activeImage + 1)} fill sizes="(max-width: 760px) 90vw, 48vw" quality={95} priority />
                   </button>
-                  <button className="product-modal__arrow product-modal__arrow--prev" type="button" aria-label="Previous product photo" onClick={() => setActiveImage((activeImage + 3) % 4)}><ChevronLeft size={18} /></button>
-                  <button className="product-modal__arrow product-modal__arrow--next" type="button" aria-label="Next product photo" onClick={() => setActiveImage((activeImage + 1) % 4)}><ChevronRight size={18} /></button>
                 </div>
                 <div className="product-modal__thumbs" aria-label="Product photos">
                   {selectedProduct.gallery.map((src, index) => (

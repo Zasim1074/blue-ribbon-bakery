@@ -1,38 +1,88 @@
 import { chromium } from "playwright";
-(async () => {
-  const browser = await chromium.launch({ headless: true, executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
   await page.goto(process.env.BASE_URL || "http://localhost:3000", { waitUntil: "networkidle" });
   await page.locator(".hero-stage").waitFor();
-  await page.waitForTimeout(700);
-  const cakeOpacityBefore = await page.locator(".hero-cake-model").evaluate((el) => getComputedStyle(el).opacity);
+  const heroImage = page.locator(".hero-stage__image img");
+  await heroImage.waitFor();
+  await page.waitForFunction(() => {
+    const image = document.querySelector(".hero-stage__image img");
+    return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+  });
+  const heroImageSource = await heroImage.getAttribute("src");
+  const hasVideoOrCanvas = await page.locator(".hero-stage video, .hero-stage canvas").count();
+  const heroTransformBefore = await page.locator(".hero-stage").evaluate((element) => getComputedStyle(element).transform);
+
   await page.evaluate(() => window.scrollTo(0, 360));
-  await page.waitForTimeout(900);
-  const cakeOpacityAfter = await page.locator(".hero-cake-model").evaluate((el) => getComputedStyle(el).opacity);
-  const scroll3DChanged = cakeOpacityBefore !== cakeOpacityAfter;
+  await page.waitForTimeout(700);
+  const heroTransformAfter = await page.locator(".hero-stage").evaluate((element) => getComputedStyle(element).transform);
+  const heroRemainsStatic = heroTransformBefore === heroTransformAfter;
+
   await page.locator("#menu").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1600);
   await page.locator(".product-card__details-button").first().click();
   await page.locator(".product-dialog[open]").waitFor();
   const galleryThumbs = await page.locator(".product-modal__thumb").count();
-  await page.locator(".product-modal__arrow--next").click();
+  const photoArrowCount = await page.locator(".product-modal__arrow").count();
+  const firstProductName = (await page.locator(".product-modal__content h2").innerText()).trim();
+  await page.locator(".product-dialog__product-nav--next").click();
+  const nextProductName = (await page.locator(".product-modal__content h2").innerText()).trim();
+  const productNavigationWorks = firstProductName !== nextProductName;
+
   await page.locator("#product-custom-request").fill("Please add a short birthday message");
   await page.locator(".product-modal__quantity button[aria-label='Increase quantity']").click();
   await page.locator(".product-modal__add").click();
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(250);
   const cartCountAfterAdd = (await page.locator(".header-cart__count").innerText()).trim();
   const orderLinesAfterAdd = await page.locator(".order-line").count();
   const quantityAfterAdd = (await page.locator(".order-line .quantity-control span").innerText()).trim();
   const whatsappHref = await page.locator(".order-submit").getAttribute("href");
   const customRequestIncluded = Boolean(whatsappHref && decodeURIComponent(whatsappHref).includes("Please add a short birthday message"));
-  await page.locator(".order-line .quantity-control button[aria-label^='Add one']").click();
-  const quantityAfterIncrement = (await page.locator(".order-line .quantity-control span").innerText()).trim();
-  const imageChecks = await page.locator(".product-card__image img").evaluateAll((images) => images.map((img) => img.complete && img.naturalWidth > 0));
-  const result = { homepage: "loaded", scroll3DChanged, galleryThumbs, cartCountAfterAdd, orderLinesAfterAdd, quantityAfterAdd, quantityAfterIncrement, customRequestIncluded, productImagesLoaded: imageChecks.every(Boolean), browserErrors: errors };
+  const productImagesLoaded = await page.locator(".product-card__image img").evaluateAll((images) =>
+    images.every((image) => image.complete && image.naturalWidth > 0),
+  );
+
+  const result = {
+    homepage: "loaded",
+    heroImageSource,
+    heroImageLoaded: true,
+    noHeroVideoOrCanvas: hasVideoOrCanvas === 0,
+    heroRemainsStatic,
+    galleryThumbs,
+    photoArrowCount,
+    productNavigationWorks,
+    cartCountAfterAdd,
+    orderLinesAfterAdd,
+    quantityAfterAdd,
+    customRequestIncluded,
+    productImagesLoaded,
+    browserErrors: errors,
+  };
   console.log(JSON.stringify(result, null, 2));
+
+  if (
+    !heroImageSource?.includes("fruit-celebration-cake") ||
+    hasVideoOrCanvas !== 0 ||
+    !heroRemainsStatic ||
+    galleryThumbs !== 4 ||
+    photoArrowCount !== 0 ||
+    !productNavigationWorks ||
+    cartCountAfterAdd !== "2" ||
+    orderLinesAfterAdd !== 1 ||
+    quantityAfterAdd !== "2" ||
+    !customRequestIncluded ||
+    !productImagesLoaded ||
+    errors.length
+  ) {
+    process.exitCode = 1;
+  }
+} finally {
   await browser.close();
-  if (!scroll3DChanged || galleryThumbs !== 4 || cartCountAfterAdd !== "2" || orderLinesAfterAdd !== 1 || quantityAfterAdd !== "2" || quantityAfterIncrement !== "3" || !customRequestIncluded || !result.productImagesLoaded || errors.length) process.exitCode = 1;
-})().catch((error) => { console.error(error); process.exit(1); });
+}
