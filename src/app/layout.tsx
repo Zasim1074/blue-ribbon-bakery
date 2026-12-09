@@ -75,6 +75,10 @@ export const metadata: Metadata = {
   description:
     "Discover celebration cakes, pastries, biscuits and bakery favourites at Blue Ribbon Bakery in Daryaganj, Old Delhi. Browse the counter and enquire directly by phone or WhatsApp.",
   applicationName: "Blue Ribbon Bakery",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+  },
   keywords: [
     "Blue Ribbon Bakery",
     "Blue Ribbon Bakery Daryaganj",
