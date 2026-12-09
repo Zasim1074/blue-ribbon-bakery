@@ -22,8 +22,6 @@ type Product = {
   image: string;
   gallery: string[];
   note: string;
-  ingredients: string;
-  taste: string;
 };
 type CartLine = {
   id: string;
@@ -33,8 +31,6 @@ type CartLine = {
 };
 
 const WHATSAPP_NUMBER = "919667860309";
-const recipeNote = "The bakery has not supplied a verified ingredient or allergen list for this item yet. Please confirm the exact recipe with the bakery before ordering.";
-const tasteNote = "No verified tasting notes have been supplied. Ask the bakery about today's batch, sweetness and texture.";
 const products: Product[] = [
   {
     id: "fruit-cake",
@@ -44,8 +40,6 @@ const products: Product[] = [
     image: "/images/fruit-celebration-cake.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/fruit-cake-0" + n + ".jpg"),
     note: "A centrepiece for the table",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
   {
     id: "cream-slices",
@@ -55,8 +49,6 @@ const products: Product[] = [
     image: "/images/cream-cake-slices.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/cream-cakes-0" + n + ".jpg"),
     note: "For the afternoon sweet tooth",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
   {
     id: "almond-biscuits",
@@ -66,8 +58,6 @@ const products: Product[] = [
     image: "/images/almond-biscuits.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/almond-biscuits-0" + n + ".jpg"),
     note: "A classic with chai",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
   {
     id: "coconut-cookies",
@@ -77,8 +67,6 @@ const products: Product[] = [
     image: "/images/coconut-cookies.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/coconut-cookies-0" + n + ".jpg"),
     note: "Made for sharing",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
   {
     id: "chocolate-biscuits",
@@ -88,8 +76,6 @@ const products: Product[] = [
     image: "/images/chocolate-biscuits.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/chocolate-biscuits-0" + n + ".jpg"),
     note: "A little something for later",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
   {
     id: "tea-time-cookies",
@@ -99,8 +85,6 @@ const products: Product[] = [
     image: "/images/tea-time-cookies.jpg",
     gallery: [1, 2, 3, 4].map((n) => "/images/gallery/tea-time-cookies-0" + n + ".jpg"),
     note: "A little pause with chai",
-    ingredients: recipeNote,
-    taste: tasteNote,
   },
 ];
 const filters = ["Everything", "Cakes", "Biscuits"] as const;
@@ -127,6 +111,7 @@ export default function BakeryExperience() {
   const cartButtonRef = useRef<HTMLButtonElement>(null);
   const orderPanelRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const [activeFilter, setActiveFilter] = useState<Filter>("Everything");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [toast, setToast] = useState("");
@@ -155,6 +140,7 @@ export default function BakeryExperience() {
       gsap.registerPlugin(ScrollTrigger);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         lenis = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false });
+        lenisRef.current = lenis;
         lenis.on("scroll", ScrollTrigger.update);
         lenisFrame = (time: number) => lenis?.raf(time * 1000);
         gsap.ticker.add(lenisFrame);
@@ -215,6 +201,7 @@ export default function BakeryExperience() {
       context?.revert();
       if (lenisFrame) gsap.ticker.remove(lenisFrame);
       lenis?.destroy();
+      lenisRef.current = null;
       gsap.ticker.lagSmoothing(500, 33);
     };
   }, []);
@@ -222,8 +209,22 @@ export default function BakeryExperience() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (selectedProduct && !dialog.open) dialog.showModal();
-    if (!selectedProduct && dialog.open) dialog.close();
+    if (selectedProduct && !dialog.open) {
+      dialog.showModal();
+      lenisRef.current?.stop();
+      document.documentElement.classList.add("product-dialog-open");
+    }
+    if (!selectedProduct && dialog.open) {
+      dialog.close();
+      lenisRef.current?.start();
+      document.documentElement.classList.remove("product-dialog-open");
+    }
+    return () => {
+      if (!selectedProduct) {
+        lenisRef.current?.start();
+        document.documentElement.classList.remove("product-dialog-open");
+      }
+    };
   }, [selectedProduct]);
 
   const announce = (message: string) => {
@@ -522,12 +523,12 @@ export default function BakeryExperience() {
         ref={dialogRef}
         className="product-dialog"
         aria-label={selectedProduct ? selectedProduct.name + " details" : "Product details"}
-        onClose={() => setSelectedProduct(null)}
-        onCancel={() => setSelectedProduct(null)}
+        onClose={() => { setSelectedProduct(null); lenisRef.current?.start(); document.documentElement.classList.remove("product-dialog-open"); }}
+        onCancel={() => { setSelectedProduct(null); lenisRef.current?.start(); document.documentElement.classList.remove("product-dialog-open"); }}
         onClick={(event) => { if (event.target === event.currentTarget) setSelectedProduct(null); }}
       >
         {selectedProduct && (
-          <div className="product-modal">
+          <div className="product-modal" data-lenis-prevent>
             <div className="product-modal__topbar">
               <span>BLUE RIBBON / THE COUNTER</span>
               <span>PRODUCT DETAILS</span>
@@ -563,20 +564,9 @@ export default function BakeryExperience() {
                   <span><Check size={13} /> Final quote confirmed by the bakery before payment</span>
                 </div>
 
-                <div className="product-modal__info-grid">
-                  <section>
-                    <span className="product-modal__section-kicker">01 / INGREDIENTS & ALLERGENS</span>
-                    <p>{selectedProduct.ingredients}</p>
-                  </section>
-                  <section>
-                    <span className="product-modal__section-kicker">02 / TASTE & TEXTURE</span>
-                    <p>{selectedProduct.taste}</p>
-                  </section>
-                </div>
-
-                <div className="product-modal__reviews">
-                  <div><strong>Customer reviews</strong><span>Not yet verified</span></div>
-                  <p>No verified customer reviews have been supplied by the bakery. We won&apos;t invent ratings or testimonials.</p>
+                <div className="product-modal__secret">
+                  <span className="product-modal__section-kicker">A LITTLE RECIPE SECRET</span>
+                  <p>Some things are best discovered one bite at a time. Ask us about ingredients or allergens before placing your order.</p>
                 </div>
 
                 <label className="product-modal__custom-label" htmlFor="product-custom-request">
