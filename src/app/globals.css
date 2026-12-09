@@ -1290,3 +1290,47 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+/* Blue Ribbon storefront: remove the road-heavy lower crop and give the shop a wider, bolder frame. */
+.story-section__image-wrap {
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: 24px;
+}
+.story-section__image {
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #d9c5af;
+}
+.story-section__image img {
+  object-fit: cover !important;
+  object-position: 50% 39% !important;
+}
+.story-section__image-note {
+  left: 18px;
+  bottom: -20px;
+  max-width: calc(100% - 36px);
+  border-radius: 0 12px 12px 12px;
+  transform: none;
+}
+.story-section__seal { top: 7%; right: -16px; }
+@media (max-width: 760px) {
+  .story-section__image-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
+  .story-section__image {
+    aspect-ratio: 1.08 / 1;
+    border-radius: 18px;
+  }
+  .story-section__image img { object-position: 50% 39% !important; }
+  .story-section__image-note {
+    left: 12px;
+    bottom: -19px;
+    max-width: calc(100% - 24px);
+    font-size: 12px;
+  }
+}

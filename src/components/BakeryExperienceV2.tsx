@@ -387,7 +387,7 @@ export default function BakeryExperience() {
 
       <section className="story-section section-pad" id="story">
         <div className="story-section__image-wrap reveal">
-          <div className="story-section__image"><Image src="/images/blue-ribbon-storefront.webp" alt="Blue Ribbon Bakery's blue storefront and cake display, framed without the street foreground" fill sizes="(max-width: 800px) 90vw, 42vw" /></div>
+          <div className="story-section__image"><Image src="/images/blue-ribbon-storefront-wide.jpg" alt="Blue Ribbon Bakery's blue storefront and cake display, framed without the street foreground" fill sizes="(max-width: 800px) 90vw, 42vw" /></div>
           <span className="story-section__image-note">A familiar blue sign in Daryaganj</span><span className="story-section__seal">✳</span>
         </div>
         <div className="story-section__copy reveal">
