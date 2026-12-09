@@ -528,6 +528,35 @@ export default function BakeryExperience() {
         onClick={(event) => { if (event.target === event.currentTarget) setSelectedProduct(null); }}
       >
         {selectedProduct && (
+          <>
+          <button
+            className="product-dialog__product-nav product-dialog__product-nav--prev"
+            type="button"
+            aria-label="View previous product"
+            onClick={() => {
+              const index = products.findIndex((product) => product.id === selectedProduct.id);
+              setSelectedProduct(products[(index - 1 + products.length) % products.length]);
+              setActiveImage(0);
+              setLightboxOpen(false);
+              setLightboxZoom(1);
+              setCustomization("");
+              setModalQuantity(1);
+            }}
+          ><ChevronLeft size={17} strokeWidth={1.7} /></button>
+          <button
+            className="product-dialog__product-nav product-dialog__product-nav--next"
+            type="button"
+            aria-label="View next product"
+            onClick={() => {
+              const index = products.findIndex((product) => product.id === selectedProduct.id);
+              setSelectedProduct(products[(index + 1) % products.length]);
+              setActiveImage(0);
+              setLightboxOpen(false);
+              setLightboxZoom(1);
+              setCustomization("");
+              setModalQuantity(1);
+            }}
+          ><ChevronRight size={17} strokeWidth={1.7} /></button>
           <div className="product-modal" data-lenis-prevent>
             <div className="product-modal__topbar">
               <span>BLUE RIBBON / THE COUNTER</span>
@@ -540,7 +569,6 @@ export default function BakeryExperience() {
                   <button className="product-modal__zoom-trigger" type="button" onClick={() => { setLightboxZoom(1); setLightboxOpen(true); }} aria-label="Open full-size product photo">
                     <Image src={selectedProduct.gallery[activeImage]} alt={selectedProduct.name + " — photo " + (activeImage + 1)} fill sizes="(max-width: 760px) 90vw, 48vw" quality={95} priority />
                   </button>
-                  <span className="product-modal__image-index">0{activeImage + 1} <i>/</i> 04</span>
                   <button className="product-modal__arrow product-modal__arrow--prev" type="button" aria-label="Previous product photo" onClick={() => setActiveImage((activeImage + 3) % 4)}><ChevronLeft size={18} /></button>
                   <button className="product-modal__arrow product-modal__arrow--next" type="button" aria-label="Next product photo" onClick={() => setActiveImage((activeImage + 1) % 4)}><ChevronRight size={18} /></button>
                 </div>
@@ -615,6 +643,7 @@ export default function BakeryExperience() {
               </div>
             )}
           </div>
+          </>
         )}
       </dialog>
 

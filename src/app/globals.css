@@ -1246,3 +1246,52 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
   .story-section__copy > p:not(.eyebrow) { font-size: 12px; line-height: 1.6; margin-bottom: 9px; }
   .story-section__signature { margin-top: 15px; }
 }
+
+/* Previous/next product navigation sits just outside the product panel. */
+.product-dialog__product-nav {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(237,224,208,.52);
+  border-radius: 50%;
+  color: var(--almond-light);
+  background: rgba(23,13,10,.82);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  transform: translateY(-50%);
+  transition: color .2s, background .2s, border-color .2s, scale .2s;
+}
+.product-dialog__product-nav:hover {
+  color: var(--espresso);
+  background: var(--gold);
+  border-color: var(--gold);
+  scale: 1.06;
+}
+.product-dialog__product-nav--prev { left: -58px; }
+.product-dialog__product-nav--next { right: -58px; }
+
+/* The image carousel controls are deliberately quieter than product navigation. */
+.product-modal__arrow {
+  width: 31px;
+  height: 31px;
+}
+.product-modal__arrow svg { width: 13px; height: 13px; stroke-width: 1.8; }
+.product-modal__image-index { display: none !important; }
+
+@media (max-width: 760px) {
+  .product-dialog__product-nav {
+    top: 63px;
+    width: 30px;
+    height: 30px;
+    border-color: rgba(237,224,208,.3);
+    box-shadow: none;
+    transform: none;
+  }
+  .product-dialog__product-nav--prev { left: auto; right: 93px; }
+  .product-dialog__product-nav--next { right: 54px; }
+  .product-dialog__product-nav svg { width: 15px; height: 15px; }
+}
