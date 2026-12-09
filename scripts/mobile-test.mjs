@@ -6,15 +6,15 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(process.env.BASE_URL || "http://localhost:3000", { waitUntil: "networkidle" });
-  await page.locator(".hero-stage__image img").waitFor();
+  await page.locator(".demo-hero__image img").waitFor();
   await page.waitForFunction(() => {
-    const image = document.querySelector(".hero-stage__image img");
+    const image = document.querySelector(".demo-hero__image img");
     return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
   });
 
-  const heroMedia = await page.locator(".hero-stage video, .hero-stage canvas").count();
+  const heroMedia = await page.locator(".demo-hero__visual video, .demo-hero__visual canvas").count();
   await page.locator("#menu").scrollIntoViewIfNeeded();
-  await page.locator(".product-card__details-button").first().click();
+  await page.locator(".demo-product__details-button").first().click();
   await page.locator(".product-dialog[open]").waitFor();
 
   const metrics = await page.locator(".product-dialog").evaluate((element) => ({

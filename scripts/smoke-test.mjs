@@ -10,42 +10,42 @@ try {
   });
 
   await page.goto(process.env.BASE_URL || "http://localhost:3000", { waitUntil: "networkidle" });
-  await page.locator(".hero-stage").waitFor();
-  const heroImage = page.locator(".hero-stage__image img");
+  await page.locator(".demo-hero__visual").waitFor();
+  const heroImage = page.locator(".demo-hero__image img");
   await heroImage.waitFor();
   await page.waitForFunction(() => {
-    const image = document.querySelector(".hero-stage__image img");
+    const image = document.querySelector(".demo-hero__image img");
     return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
   });
   const heroImageSource = await heroImage.getAttribute("src");
   const hasVideoOrCanvas = await page.locator(".hero-stage video, .hero-stage canvas").count();
-  const heroTransformBefore = await page.locator(".hero-stage").evaluate((element) => getComputedStyle(element).transform);
+  const heroTransformBefore = await page.locator(".demo-hero__visual").evaluate((element) => getComputedStyle(element).transform);
 
   await page.evaluate(() => window.scrollTo(0, 360));
   await page.waitForTimeout(700);
-  const heroTransformAfter = await page.locator(".hero-stage").evaluate((element) => getComputedStyle(element).transform);
+  const heroTransformAfter = await page.locator(".demo-hero__visual").evaluate((element) => getComputedStyle(element).transform);
   const heroRemainsStatic = heroTransformBefore === heroTransformAfter;
 
   await page.locator("#menu").scrollIntoViewIfNeeded();
-  await page.locator(".product-card__details-button").first().click();
+  await page.locator(".demo-product__details-button").first().click();
   await page.locator(".product-dialog[open]").waitFor();
   const galleryThumbs = await page.locator(".product-modal__thumb").count();
   const photoArrowCount = await page.locator(".product-modal__arrow").count();
-  const firstProductName = (await page.locator(".product-modal__content h2").innerText()).trim();
+  const firstProductName = (await page.locator(".demo-product-modal__content h3").innerText()).trim();
   await page.locator(".product-dialog__product-nav--next").click();
-  const nextProductName = (await page.locator(".product-modal__content h2").innerText()).trim();
+  const nextProductName = (await page.locator(".demo-product-modal__content h3").innerText()).trim();
   const productNavigationWorks = firstProductName !== nextProductName;
 
   await page.locator("#product-custom-request").fill("Please add a short birthday message");
   await page.locator(".product-modal__quantity button[aria-label='Increase quantity']").click();
   await page.locator(".product-modal__add").click();
   await page.waitForTimeout(250);
-  const cartCountAfterAdd = (await page.locator(".header-cart__count").innerText()).trim();
+  const cartCountAfterAdd = (await page.locator(".demo-cart-button b").innerText()).trim();
   const orderLinesAfterAdd = await page.locator(".order-line").count();
   const quantityAfterAdd = (await page.locator(".order-line .quantity-control span").innerText()).trim();
   const whatsappHref = await page.locator(".order-submit").getAttribute("href");
   const customRequestIncluded = Boolean(whatsappHref && decodeURIComponent(whatsappHref).includes("Please add a short birthday message"));
-  const productImagesLoaded = await page.locator(".product-card__image img").evaluateAll((images) =>
+  const productImagesLoaded = await page.locator(".demo-product__image img").evaluateAll((images) =>
     images.every((image) => image.complete && image.naturalWidth > 0),
   );
 
@@ -68,7 +68,7 @@ try {
   console.log(JSON.stringify(result, null, 2));
 
   if (
-    !heroImageSource?.includes("fruit-celebration-cake") ||
+    !heroImageSource?.includes("celebration-cake") ||
     hasVideoOrCanvas !== 0 ||
     !heroRemainsStatic ||
     galleryThumbs !== 4 ||

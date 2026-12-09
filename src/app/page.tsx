@@ -1,4 +1,4 @@
-import BakeryExperience from "@/components/BakeryExperienceV2";
+import BakeryExperience from "@/components/CustomCakeDemo";
 
 export default function Home() {
   return <BakeryExperience />;
