@@ -1278,3 +1278,15 @@ html.product-dialog-open, html.product-dialog-open body { overflow: hidden; }
   .product-dialog__product-nav--next { right: 54px; }
   .product-dialog__product-nav svg { width: 15px; height: 15px; }
 }
+
+/* Flat, true-colour presentation: scrolling never introduces shadows, fades or tinted filters. */
+.bakery-site *, .bakery-site *::before, .bakery-site *::after {
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bakery-site .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
