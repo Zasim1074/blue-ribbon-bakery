@@ -158,23 +158,22 @@ img { display: block; }
   transform: perspective(1300px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
-.hero-stage__backdrop {
+.hero-stage__backdrop { display: none;
   position: absolute; inset: 7% 4% 7% 12%; border-radius: 48% 48% 24% 24%;
   background: linear-gradient(145deg, #4B281F, #26120D 75%);
   transform: rotate(6deg) translateZ(-25px);
-  box-shadow: 22px 30px 70px rgba(43,20,12,.23);
 }
 .hero-stage__image {
   position: absolute; inset: 4% 8% 12% 7%; overflow: hidden;
   border: 9px solid rgba(247,240,231,.94); border-radius: 48% 48% 18px 18px;
-  box-shadow: 0 28px 60px rgba(58,35,21,.2); transform: translateZ(40px) rotate(-2deg);
+  transform: translateZ(40px) rotate(-2deg);
 }
 .hero-stage__image { isolation: isolate; }
-.hero-stage__image > img { object-fit: cover; object-position: 50% 48%; opacity: .24; }
+.hero-stage__image > img { object-fit: cover; object-position: 50% 48%; opacity: 1; }
 .hero-stage__label {
   position: absolute; z-index: 3; left: -4%; bottom: 18%; display: flex; align-items: center; gap: 11px;
   padding: 12px 17px 12px 12px; color: var(--espresso); background: var(--almond-light);
-  box-shadow: 0 12px 30px rgba(23,13,10,.13); transform: translateZ(80px) rotate(-5deg);
+  transform: translateZ(80px) rotate(-5deg);
   font-family: var(--serif); font-size: 18px; line-height: .95; font-style: italic;
 }
 .hero-stage__label-star { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 18px; }
@@ -192,7 +191,7 @@ img { display: block; }
   position: absolute; z-index: 0; inset: -5% -7% 7% 1%; border: 1px dashed rgba(185,154,123,.65);
   border-radius: 50%; transform: rotate(-17deg);
 }
-.hero-orbit__dot { position: absolute; top: 18%; right: 8%; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 0 6px rgba(201,164,94,.14); }
+.hero-orbit__dot { position: absolute; top: 18%; right: 8%; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; }
 .hero-orbit__star { position: absolute; left: 7%; bottom: 17%; color: var(--gold); font-size: 25px; }
 .hero-spark { position: absolute; top: 16%; left: -9%; color: var(--gold); font-size: 28px; }
 .hero__image-caption {
@@ -603,7 +602,6 @@ img { display: block; }
   overflow: visible;
   pointer-events: none;
   transform-origin: 50% 50%;
-  filter: drop-shadow(0 2px 2px rgba(184, 94, 67, .12));
 }
 .hero-motion-arrows path {
   fill: none;
@@ -923,23 +921,9 @@ img { display: block; }
 }
 
 
-/* Transparent WebGL cake layered over the hero reference photograph. */
+/* Hero image remains fully opaque until authentic product footage is supplied. */
 .hero-stage__image { isolation: isolate; }
-.hero-stage__image > img { object-fit: cover; object-position: 50% 48%; opacity: .24; }
-.hero-cake-scene { position: absolute; z-index: 2; inset: -5% -7% -6%; pointer-events: none; }
-.hero-cake-scene canvas { width: 100% !important; height: 100% !important; display: block; }
-
-/* Hero cake: keep the original photo clean on first load, then hand off to the 3D model. */
-.hero-stage__image > img { opacity: 1; }
-.hero-cake-model {
-  position: absolute;
-  z-index: 2;
-  inset: -7%;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateZ(35px);
-}
-.hero-cake-model canvas { display: block; width: 100% !important; height: 100% !important; }
+.hero-stage__image > img { object-fit: cover; object-position: 50% 48%; opacity: 1; }
 
 /* Readability pass: raise small interface and body copy without changing the display type scale. */
 .bakery-site { font-size: 16px; }
@@ -1000,7 +984,6 @@ img { display: block; }
 .product-modal__reviews strong { font-size: 20px; }
 
 @media (max-width: 760px) {
-  .hero-cake-model { inset: -4%; }
   .hero__description,
   .story-section__copy > p:not(.eyebrow),
   .counter-story__copy > p:not(.eyebrow),

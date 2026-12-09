@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronLeft, ChevronRight, Clock3, MapPin,
@@ -9,9 +8,6 @@ import {
 } from "lucide-react";
 import { gsap } from "gsap";
 import Lenis from "lenis";
-
-const HeroCakeScene = dynamic(() => import("./HeroCakeScene"), { ssr: false });
-
 
 
 type Product = {
@@ -149,12 +145,13 @@ export default function BakeryExperience() {
       context = gsap.context(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        gsap.utils.toArray<HTMLElement>(".reveal").forEach((element, index) => {
+        gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
           gsap.fromTo(element,
-            { autoAlpha: 0, y: 64, rotateX: 8, rotateY: index % 2 ? -5 : 5, z: -70, transformPerspective: 1100 },
+            { y: 28 },
             {
-              autoAlpha: 1, y: 0, rotateX: 0, rotateY: 0, z: 0,
-              duration: 1, ease: "power3.out",
+              y: 0,
+              duration: 0.7, ease: "power2.out",
+              clearProps: "transform",
               scrollTrigger: { trigger: element, start: "top 88%", once: true },
             },
           );
@@ -362,7 +359,6 @@ export default function BakeryExperience() {
             <div className="hero-stage__image">
               <Image src="/images/fruit-celebration-cake.jpg" alt="Fruit-topped celebration cake from Blue Ribbon Bakery" fill priority sizes="(max-width: 800px) 86vw, 46vw" />
             </div>
-            <HeroCakeScene />
             <div className="hero-stage__label"><span className="hero-stage__label-star">✳</span><span>Something<br />to celebrate</span></div>
             <div className="hero-stage__stamp"><span>BLUE RIBBON</span><strong>Made<br />with care</strong><i>✳</i></div>
           </div>
