@@ -1,10 +1,10 @@
 import { money } from "../lib/storefront";
 
 export default function CartSection({ count, activeSection, lines, coupon, K, total, nav }) {
+  if (!count) return null;
   return (
         <section
           id="Cart"
-          hidden={!count && activeSection !== "Cart"}
           className="band narrow"
         >
           <h2>Your Cart</h2>

@@ -23,9 +23,9 @@ export default function StoreDialog({ dialog, modal, current, M, count, lines, t
               <h2>Your Cart ({count})</h2>
               {lines}
               <h3>Subtotal　{money(total)}</h3>
-              <button className="btn" onClick={() => nav("Cart")}>
+              {count > 0 && <button className="btn" onClick={() => nav("Cart")}>
                 View Cart →
-              </button>
+              </button>}
             </>
           ) : (
             modal === "product" && (
