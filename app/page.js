@@ -19,6 +19,10 @@ const directions='https://www.google.com/maps/search/?api=1&query=Blue+Ribbon+Ba
 const phoneLink='tel:+919667860309'
 const instagram='https://www.instagram.com/blueribbonbakery7/'
 const posts=[['DgsYqrfhaP8','Fish patty','A flaky savoury bake from the bakery counter.'],['DgqHtDWTXOC','Bridal shower','A celebration shared by the bakery.'],['DgpBoeHP7mz','Bombolone','A customer favourite at the Ansari Road bakery.']]
+function demoChat(message){
+ const recipient=process.env.NEXT_PUBLIC_DEMO_WHATSAPP_NUMBER || ''
+ return 'https://wa.me/'+recipient+'?text='+encodeURIComponent('Blue Ribbon Bakery · Demo enquiry\n'+message+'\nPlease confirm availability and price.')
+}
 const go=route=>{if(decodeURIComponent(location.hash.slice(1))===route)document.getElementById(route.startsWith('cake/')?'Product':route)?.scrollIntoView();else location.hash=encodeURIComponent(route)}
 function Icon({name}){const paths={search:<><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></>,heart:<path d="M12 20 3.8 12C-1 6 6 1 12 7c6-6 13-1 8.2 5Z"/>,bag:<><path d="M4 8h16l1 13H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></>,menu:<path d="M3 6h18M3 12h18M3 18h18"/>};return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>}
 function tomorrow(){
@@ -30,7 +34,6 @@ function Step({value,onChange}){return <span className="step"><button aria-label
 export default function Page(){
  const [selected,selectProduct]=useState(products[0][0]),[category,setCategory]=useState('All cakes'),[modal,M]=useState(''),[menu,U]=useState(false),[cart,C]=useState([]),[fav,F]=useState([]),[ready,B]=useState(false),[size,S]=useState(1),[qty,Q]=useState(1),[note,N]=useState(''),[query,Y]=useState(''),[pickup,P]=useState(false),[order,O]=useState(null),[quote,T]=useState(false),[coupon,K]=useState('')
  const [activeSection,setActiveSection]=useState(''),[minDate,setMinDate]=useState('')
- const [referenceName,setReferenceName]=useState('')
  const [view,setView]=useState(0)
  const dialog=useRef(null)
  const reduceMotion=useReducedMotion()
@@ -142,25 +145,43 @@ export default function Page(){
          setMinDate(earliest);form.elements.namedItem('Date Required').min=earliest;form.reportValidity();return
        }
        const enquiry=Object.fromEntries(['Occasion','Date Required','Size','Flavour','Finish'].map(field=>[field,data.get(field)]))
-       if(referenceName)enquiry.Reference=referenceName
        T(enquiry)
      }}>
-       <div className="builder-intro"><h2 id="custom-title">Build your custom cake</h2><p>Choose your flavour and finish. Add a photo if you have a design in mind.</p></div>
+       <div className="builder-intro"><h2 id="custom-title">Build your custom cake</h2><p>Choose a date, size and finish to prepare your enquiry.</p></div>
        <div className="builder-fields">
          {[['Occasion',['Birthday','Anniversary','Wedding']],['Date Required'],['Size',sizes],['Flavour',['Chocolate','Vanilla','Red Velvet']],['Finish',['Fondant','Buttercream']]].map(([label,options])=><label key={label}>{label}{options?
            <select name={label}>{options.map(option=><option key={option}>{option}</option>)}</select>:
            <input name={label} required type="date" min={minDate}/>}</label>)}
-         <label>Design reference <span>(optional)</span><span className="builder-upload"><span aria-hidden="true">↑</span><span>{referenceName||'Choose an image'}</span><input type="file" accept="image/*" onChange={e=>setReferenceName(e.target.files[0]?.name||'')}/></span></label>
        </div>
        <div className="builder-actions"><button className="btn">Preview cake enquiry →</button></div>
-       {quote&&<div className="builder-summary" role="status"><h3>Your sample cake enquiry</h3><dl>{Object.entries(quote).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>}
+       {quote&&<div className="builder-summary" role="status"><h3>Your cake enquiry</h3><dl>{Object.entries(quote).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+         <p>Try the demo in a test chat. You can attach a design photo in WhatsApp before sending.</p>
+         <a className="btn" href={demoChat(Object.entries(quote).map(([label,value])=>label+': '+value).join('\n'))}>Open enquiry in WhatsApp →</a>
+       </div>}
      </form>
    </div>
  </section>
  <section id="Favourites" hidden={!fav.length&&activeSection!=='Favourites'} className="band"><h2>Saved Favourites</h2>{fav.length?cards(products.filter(p=>fav.includes(p[0]))):<p>Tap the heart on a cake to save it here.</p>}</section>
- <section id="Cart" hidden={!count&&activeSection!=='Cart'} className="band narrow"><h2>Your Cart</h2>{lines}{count>0&&<><form onSubmit={e=>{e.preventDefault();K('This coupon is unavailable.')}}><label>Coupon code<input required/></label><button>Apply</button>{coupon}</form><h2>Total　{money(total)}</h2><button className="btn" onClick={()=>nav('Checkout')}>Checkout →</button></>}</section>
- <section id="Checkout" hidden={!count||activeSection!=='Checkout'} className="band narrow">{count>0?<form className="narrow" onSubmit={e=>{e.preventDefault();O({total,items:[...cart],fulfilment:pickup?'Store pickup · Daryaganj, Old Delhi':'Home delivery · '+e.currentTarget.elements.address.value,id:'BRB-'+Date.now().toString().slice(-6)});C([]);nav('Order Confirmed')}}><h1>Checkout</h1><h3>Contact Information</h3><input required type="email" aria-label="Email" placeholder="Email address"/><input required type="tel" aria-label="Phone" placeholder="Phone number"/><h3>Delivery / Pickup</h3><fieldset aria-label="Delivery method">{['Home Delivery','Store Pickup (Daryaganj, Old Delhi)'].map((name,i)=><label key={name}><input type="radio" name="delivery" checked={pickup===Boolean(i)} onChange={()=>P(Boolean(i))}/>{name}</label>)}</fieldset>{!pickup&&<label>Delivery Address<textarea name="address" required/></label>}<h3>Payment Method</h3><fieldset aria-label="Payment method">{['UPI','Credit / Debit Card','Cash on Delivery'].map((method,i)=><label key={method}><input type="radio" name="payment" defaultChecked={i===0}/>{method}</label>)}</fieldset><small>Demo checkout · No payment collected</small><button className="btn">Place order · {money(total)}</button></form>:<><h2>Checkout</h2><p>Add a cake to your cart to start checkout.</p></>}</section>
- {order&&<section id="Order Confirmed" className="narrow"><h1>Order Confirmed!</h1><p>Thank you for your demo order.</p><p>Order ID　{order.id}</p><p>{order.fulfilment}</p>{order.items.map(item=><div className="line" key={item.key}><img src={img(item.id)} alt=""/><div><b>{product(item.id)[1]}</b><small>{sizes[item.size]} × {item.qty}</small>{item.note&&<p>Cake message · {item.note}</p>}</div><b>{money(item.price*item.qty)}</b></div>)}<h2>Total　{money(order.total)}</h2><a href="#Shop">Continue Shopping →</a></section>}
+ <section id="Cart" hidden={!count&&activeSection!=='Cart'} className="band narrow"><h2>Your Cart</h2>{lines}{count>0&&<><form onSubmit={e=>{e.preventDefault();K('This coupon is unavailable.')}}><label>Coupon code<input required/></label><button>Apply</button>{coupon}</form><h2>Total　{money(total)}</h2><p>Demo checkout prepares an enquiry. No order is placed or payment taken.</p><button className="btn" onClick={()=>nav('Checkout')}>Try demo checkout →</button></>}</section>
+ <section id="Checkout" hidden={!count||activeSection!=='Checkout'} className="band narrow">
+   <form onSubmit={e=>{
+     e.preventDefault()
+     const fulfilment=pickup?'Store pickup · Daryaganj, Old Delhi':'Home delivery'
+     const details=cart.map(item=>sizes[item.size]+' '+product(item.id)[1]+' × '+item.qty+' · '+money(item.price*item.qty)+(item.note?' · Cake message: '+item.note:''))
+     O({total,items:[...cart],fulfilment,chat:demoChat([...details,'Estimated total: '+money(total),fulfilment].join('\n'))})
+     nav('OrderPreview')
+   }}>
+     <h1>Demo checkout</h1><p>Preview your request and open it in WhatsApp. The bakery must confirm availability before you have an order.</p>
+     <fieldset aria-label="Delivery method">{['Home delivery','Store pickup (Daryaganj, Old Delhi)'].map((name,i)=><label key={name}><input type="radio" name="delivery" checked={pickup===Boolean(i)} onChange={()=>P(Boolean(i))}/>{name}</label>)}</fieldset>
+     <button className="btn">Preview order request · {money(total)}</button>
+   </form>
+ </section>
+ {order&&activeSection==='OrderPreview'&&<section id="OrderPreview" className="narrow">
+   <h1>Your demo order request</h1><p>{order.fulfilment}</p>
+   {order.items.map(item=><div className="line" key={item.key}><img src={img(item.id)} alt=""/><div><b>{product(item.id)[1]}</b><small>{sizes[item.size]} × {item.qty}</small>{item.note&&<p>Cake message · {item.note}</p>}</div><b>{money(item.price*item.qty)}</b></div>)}
+   <h2>Estimated total　{money(order.total)}</h2><p>Open the draft in a test chat to see what the bakery would receive.</p>
+   <a className="btn" href={order.chat}>Open request in WhatsApp →</a> <a href="#Cart">Edit cart</a>
+ </section>}
  <section id="Contact" className="bakery-panel band" aria-labelledby="contact-title">
    <div className="panel-copy">
      <h2 id="contact-title">Contact Us</h2>
