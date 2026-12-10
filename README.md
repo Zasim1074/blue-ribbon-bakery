@@ -30,3 +30,5 @@ Netlify site.
 - `public/images/` contains site images.
 
 Edit `data/site.js` to update the catalogue and main bakery information. Interface and checkout labels remain alongside their components.
+
+The canonical URL defaults to `https://blue-ribbon-bakery.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` when deploying to a different production domain.

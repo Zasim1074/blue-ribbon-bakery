@@ -1,8 +1,13 @@
+import { useEffect, useState } from "react";
 import { site } from "../data/site";
 
 export default function Hero() {
+  const [isAndroid, setIsAndroid] = useState(false);
+  useEffect(() => {
+    setIsAndroid(/Android/i.test(navigator.userAgent));
+  }, []);
   return (
-    <div className="home-intro">
+    <div className={`home-intro${isAndroid ? " android-home" : ""}`}>
       <section id="Home" className="hero">
         <div>
           <label>{site.location}</label>
@@ -15,10 +20,10 @@ export default function Hero() {
             {site.heroDescription[0]}
             <br /> {site.heroDescription[1]}
           </p>
-          <a className="btn" href="#Shop">
+          <a className="btn" href="#Cakes">
             Shop Cakes →
           </a>{" "}
-          <a className="btn light" href="#Custom">
+          <a className="btn light" href="#Contact">
             Custom Cake
           </a>
         </div>

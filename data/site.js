@@ -82,7 +82,10 @@ export const posts = [
 
 export const site = {
   name: "Blue Ribbon Bakery",
-  metadata: { title: "Blue Ribbon Bakery · Old Delhi", description: "Artisan cakes for every celebration in Daryaganj." },
+  metadata: {
+    title: "Blue Ribbon Bakery | Cakes & Bakes in Daryaganj, Delhi",
+    description: "Explore celebration cakes and bakery treats from Blue Ribbon Bakery in Daryaganj, Old Delhi. Get in touch about custom cakes and visit our store.",
+  },
   location: "DARYAGANJ · OLD DELHI",
   heroTitle: ["Good things", "come layered."],
   heroDescription: ["Artisanal cakes, pastries and more — freshly", "baked for life’s special moments."],

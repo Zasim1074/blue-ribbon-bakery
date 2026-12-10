@@ -271,7 +271,7 @@ main:has(> #Contact){padding-bottom:0}#Contact{margin-bottom:0}
 @media(max-width:720px){.home-intro{min-height:calc(100svh - 64px);display:flex;flex-direction:column}.home-intro .hero{flex:1;min-height:0;padding:24px 6%}.home-intro .hero p{margin-bottom:1em}.home-intro .benefits{flex:none;gap:clamp(8px,2vh,20px) 12px;padding:clamp(12px,2vh,20px) 5%}.home-intro .benefits div{gap:8px}.home-intro .benefits small{margin:3px 0}}
 @media(max-width:720px){.home-intro .hero{align-items:flex-end;padding-bottom:clamp(24px,4vh,40px)}.home-intro .hero:before{background-position:75% center}}
 
-@media(max-width:720px){.hero a[href="#Custom"]{display:none}}
+@media(max-width:720px){.hero a[href="#Contact"]{display:none}}
 
 @media(max-width:720px){.home-intro .hero{padding-bottom:clamp(48px,8vh,72px)}}
 
@@ -283,4 +283,22 @@ main:has(> #Contact){padding-bottom:0}#Contact{margin-bottom:0}
 
 @media(max-width:720px){.home-intro .hero>div{transform:translateY(65px)}}
 
-@media(max-width:720px){.hero a[href="#Shop"]{margin-top:48px}}
+@media(max-width:720px){.hero a[href="#Cakes"]{margin-top:48px}}
+
+@media(max-width:720px){.android-home .hero a[href="#Cakes"]{position:relative;top:24px}}
+
+.brand img{object-fit:contain;mix-blend-mode:normal}.bakery-footer .footer-brand{display:flex;align-items:center;gap:10px}.footer-brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}
+
+.brand,.brand:hover{text-decoration:none}.brand span{white-space:nowrap}.social-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:25px;height:25px;border-radius:7px;color:#fff;vertical-align:middle}.social-icon svg{width:18px;height:18px;stroke-width:1.8}.social-icon-instagram{background:radial-gradient(circle at 30% 105%,#ffdc80 0%,#fcaf45 22%,#f56040 42%,#c13584 66%,#5851db 100%)}.social-icon-whatsapp{background:#20ba5a}.visit-detail>.social-icon{width:44px;height:44px;border-radius:11px;box-shadow:0 3px 12px #082e6812}.visit-detail>.social-icon svg{width:25px;height:25px}.visit-card .visit-social,.instagram-action .btn,.bakery-footer .social-link-with-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px}.visit-card .visit-social{display:flex}.bakery-footer .social-link-with-icon{justify-content:flex-start}@media(max-width:720px){.brand{font-size:clamp(13px,3.4vw,17px);letter-spacing:-.04em}.brand img{width:36px}.brand span{white-space:nowrap}header aside{gap:2px}header aside button{padding:5px}}
+
+@media(max-width:720px){.instagram-embed-viewport{height:430px}.instagram-preview{max-height:532px}}
+
+.instagram-controls{display:none}@media(max-width:720px){.instagram-preview{max-height:none;clip-path:none;overflow:visible}.instagram-preview:after{display:none}.instagram-grid:has(.instagram-embed){display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.instagram-grid::-webkit-scrollbar{display:none}.instagram-embed{scroll-snap-align:start}.instagram-controls{display:flex;justify-content:center;gap:12px;margin-top:16px}.instagram-controls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dbe4ef;border-radius:50%;background:#fff;color:#082e68;padding:0}.instagram-controls button:disabled{opacity:.4;cursor:default}.instagram-controls svg{width:18px;height:18px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+
+@media(max-width:720px){.instagram-preview{position:relative}.instagram-controls{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:space-between;margin:0;pointer-events:none}.instagram-controls button{pointer-events:auto;box-shadow:0 2px 8px #082e6824}.instagram-controls button:first-child{margin-left:6px}.instagram-controls button:last-child{margin-right:6px}}
+@media(max-width:720px){.instagram-controls button{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.6);box-shadow:0 2px 12px #082e681c;backdrop-filter:blur(5px)}.instagram-controls button:first-child{margin-left:2px}.instagram-controls button:last-child{margin-right:2px}}
+
+@media(max-width:720px){.instagram-controls button{width:32px;height:32px}.instagram-controls svg{width:15px;height:15px}}
+
+@media(max-width:720px){.instagram-preview{width:88%;max-width:350px;margin-inline:auto}}
+@media(max-width:720px){.instagram-controls{left:-38px;right:-38px}.instagram-controls button:first-child,.instagram-controls button:last-child{margin:0}}

@@ -1,11 +1,13 @@
 import { site, phoneLink, directions, instagram } from "../data/site";
+import SocialIcon from "./SocialIcon";
 
 export default function Footer() {
   return (
       <footer className="bakery-footer">
         <div>
           <a className="footer-brand" href="#Home">
-            {site.name}
+            <img src="/images/logo.png" alt="" />
+            <span>{site.name}</span>
           </a>
           <p>
             <i>{site.tagline}</i>
@@ -23,12 +25,12 @@ export default function Footer() {
         <div>
           <h2>Get in touch</h2>
           <a href={phoneLink}>{site.phone}</a>
-          <a href={instagram}>Instagram · {site.instagramHandle}</a>
+          <a className="social-link-with-icon" href={instagram}><SocialIcon name="instagram" /> Instagram · {site.instagramHandle}</a>
         </div>
         <div>
           <h2>Explore</h2>
-          <a href="#Shop">Shop cakes</a>
-          <a href="#Custom">Custom cakes</a>
+          <a href="#Cakes">Shop cakes</a>
+          <a href="#Contact">Custom cakes</a>
           <a href="#About">Our story</a>
         </div>
       </footer>

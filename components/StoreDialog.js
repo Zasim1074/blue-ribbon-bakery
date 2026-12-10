@@ -1,3 +1,4 @@
+import SocialIcon from "./SocialIcon";
 import { sizes } from "../data/site";
 import { img, money } from "../lib/storefront";
 import Step from "./Step";
@@ -124,7 +125,7 @@ export default function StoreDialog({ dialog, modal, current, M, count, lines, t
                         )
                       }
                     >
-                      <svg className="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8a8 8 0 0 1-11.8 7L4 20l1.2-4.2A8 8 0 1 1 20 11.8Z"/><path d="M9 8.2c.3-.3.7-.2.9.2l.6 1.3c.1.3 0 .5-.3.8l-.4.4c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.5-.3.8-.1l1.2.6c.4.2.5.5.3.9-.3.6-1 1-1.7 1-2.8-.3-5.5-3-5.8-5.8 0-.5.2-.9.6-1.1Z"/></svg>
+                      <SocialIcon name="whatsapp" />
                       Order on WhatsApp
                     </a> : <button className="btn light" disabled>WhatsApp number unavailable</button>}
                     </div>

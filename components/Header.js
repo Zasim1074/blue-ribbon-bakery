@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import Icon from "./Icon";
-import { img } from "../lib/storefront";
 
 export default function Header({ reduceMotion, scrollYProgress, menu, U, M, nav, count }) {
   return (
@@ -13,16 +12,14 @@ export default function Header({ reduceMotion, scrollYProgress, menu, U, M, nav,
           />
         )}
         <a className="brand" href="#Home">
-          <img src={img("bow")} alt="" />
+          <img src="/images/logo.png" alt="" />
           <span>
-            Blue Ribbon
-            <br />
-            Bakery
+            Blue Ribbon Bakery
           </span>
         </a>
         <nav className={menu ? "open" : ""}>
           {["Home", "Shop", "Cakes", "About", "Contact"].map((x) => (
-            <a key={x} href={"#" + x} onClick={() => U(false)}>
+            <a key={x} href={"#" + (x === "Shop" ? "Cakes" : x)} onClick={() => U(false)}>
               {x}
             </a>
           ))}
