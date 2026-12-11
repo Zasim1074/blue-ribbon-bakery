@@ -1,39 +1,40 @@
 import { money } from "../lib/storefront";
 
-export default function CartSection({ count, activeSection, lines, coupon, K, total, nav }) {
-  if (!count) return null;
+export default function CartSection({ count, activeSection, lines, coupon, K, total, nav, checkout }) {
+  if (activeSection !== "Cart" && activeSection !== "Checkout") return null;
   return (
         <section
-          id="Cart"
+          id={activeSection}
           className="band narrow"
         >
+          {activeSection === "Checkout" && count ? checkout : <>
           <h2>Your Cart</h2>
           {lines}
           {count > 0 && (
             <>
               <form
+                className="cart-coupon"
                 onSubmit={(e) => {
                   e.preventDefault();
                   K("This coupon is unavailable.");
                 }}
               >
-                <label>
-                  Coupon code
-                  <input required />
-                </label>
-                <button>Apply</button>
-                {coupon}
+                <label htmlFor="coupon-code">Coupon code</label>
+                <div className="cart-coupon-field"><input id="coupon-code" required /><button type="submit">Apply</button></div>
+                <p className="cart-coupon-message" role="status">{coupon}</p>
               </form>
-              <h2>Total　{money(total)}</h2>
+              <h2 className="cart-total">Total <span className="cart-total-amount">{money(total)}</span></h2>
               <p>
-                Demo checkout prepares an enquiry. No order is placed or payment
+                Checkout prepares an enquiry. No order is placed or payment
                 taken.
               </p>
-              <button className="btn" onClick={() => nav("Checkout")}>
-                Try demo checkout →
+              <div className="cart-actions"><a className="btn light" href="/#Cakes">← View menu</a><button className="btn" onClick={() => nav("Checkout")}>
+                Checkout →
               </button>
+              </div>
             </>
           )}
+          </>}
         </section>
   );
 }

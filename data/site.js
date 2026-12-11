@@ -67,6 +67,9 @@ export const phoneLink = "tel:+919667860309";
 export const whatsappNumber = "919667860309";
 export const instagram = "https://www.instagram.com/blueribbonbakery7/";
 export const posts = [
+  ["DYRwBjthtHw", "Our favourite customers", "A little love from Blue Ribbon Bakery.", "jpg"],
+  ["DgNw0cFIYqX", "Winter special", "A sweet treat filled with nuts and fruit.", "jpg"],
+  ["DgUpE5OBRCv", "Thank you", "A message for our bakery community.", "jpg"],
   [
     "DgsYqrfhaP8",
     "Fish patty",
