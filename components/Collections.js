@@ -1,13 +1,20 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, products, site } from "../data/site";
 import { img } from "../lib/storefront";
 import ProductGrid from "./ProductGrid";
 import CollectionIcon from "./CollectionIcon";
 
-export default function Collections({ fav, heart, openCake, reduceMotion }) {
+export default function Collections({ fav, heart, openCake, add, reduceMotion, activeSection }) {
   const [active, setActive] = useState(0);
   const [category, setCategory] = useState("");
+  const [query, setQuery] = useState("");
   const tabs = useRef([]);
+  useEffect(() => {
+    if (activeSection === "Search") {
+      setActive(0);
+      requestAnimationFrame(() => document.querySelector("#Search input")?.focus());
+    }
+  }, [activeSection]);
 
   function onTabKeyDown(event, index) {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
@@ -37,12 +44,13 @@ export default function Collections({ fav, heart, openCake, reduceMotion }) {
                 <button type="button" key={name} aria-pressed={(category || "All cakes") === name} onClick={() => setCategory(name === "All cakes" ? "" : name)}>{name}</button>
               ))}
             </div>
-            <ProductGrid key={category || "all"} previewRows items={category ? categories[category].map((index) => products[index]) : products} {...{ fav, heart, openCake, reduceMotion }} />
+            <label id="Search" className="menu-search">Search cakes<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by cake name" /></label>
+            <ProductGrid key={category || "all"} previewRows items={(category ? categories[category].map((index) => products[index]) : products).filter((product) => product[1].toLowerCase().includes(query.trim().toLowerCase()))} {...{ fav, heart, openCake, add, reduceMotion }} />
           </>
         ) : active === 3 ? (
           <>
             <p className="collection-disclaimer">Demo picks — new arrivals and availability are yet to be confirmed.</p>
-            <ProductGrid previewRows items={site.newArrivalProductIds.map((id) => products.find((product) => product[0] === id)).filter(Boolean)} {...{ fav, heart, openCake, reduceMotion }} />
+            <ProductGrid previewRows items={site.newArrivalProductIds.map((id) => products.find((product) => product[0] === id)).filter(Boolean)} {...{ fav, heart, openCake, add, reduceMotion }} />
           </>
         ) : (
           <>

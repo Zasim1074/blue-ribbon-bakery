@@ -1,13 +1,12 @@
 import { sizes } from "../data/site";
 import { money, demoChat } from "../lib/storefront";
 
-export default function Checkout({ count, activeSection, pickup, P, cart, product, total, O, nav }) {
+export default function Checkout({ pickup, P, cart, product, total, O, nav }) {
   return (
-        <section
-          id="Checkout"
-          hidden={!count || activeSection !== "Checkout"}
-          className="band narrow"
-        >
+        <>
+          <button type="button" className="checkout-back" onClick={() => nav("Cart")}>
+            ← Back to cart
+          </button>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -40,7 +39,7 @@ export default function Checkout({ count, activeSection, pickup, P, cart, produc
               nav("OrderPreview");
             }}
           >
-            <h1>Demo checkout</h1>
+            <h1>Checkout</h1>
             <p>
               Preview your request and open it in WhatsApp. The bakery must
               confirm availability before you have an order.
@@ -64,6 +63,6 @@ export default function Checkout({ count, activeSection, pickup, P, cart, produc
               Preview order request · {money(total)}
             </button>
           </form>
-        </section>
+        </>
   );
 }

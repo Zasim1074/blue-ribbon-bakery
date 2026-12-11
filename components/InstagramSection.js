@@ -1,23 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { instagram, posts } from "../data/site";
 import SocialIcon from "./SocialIcon";
 
 export default function InstagramSection() {
-  const [mobile, setMobile] = useState(false);
-  const [active, setActive] = useState(0);
   const reels = useRef(null);
-  function move(direction) {
-    const next = Math.max(0, Math.min(posts.length - 1, active + direction));
-    reels.current.scrollTo({ left: next * reels.current.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    setActive(next);
+  const [position, setPosition] = useState({ start: true, end: false });
+
+  function updatePosition() {
+    const element = reels.current;
+    if (!element) return;
+    setPosition({ start: element.scrollLeft < 2, end: element.scrollLeft + element.clientWidth >= element.scrollWidth - 2 });
   }
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 720px)");
-    const update = () => setMobile(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+
+  function move(direction) {
+    const element = reels.current;
+    const card = element?.firstElementChild;
+    if (!card) return;
+    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
+    element.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
   return (
     <section id="Instagram" className="band instagram-section" aria-labelledby="instagram-title">
       <div className="section-heading">
@@ -26,18 +28,18 @@ export default function InstagramSection() {
         <p>Follow along for cakes, treats and celebrations.</p>
         <div className="heading-ornament" aria-hidden="true">✦</div>
       </div>
-      <div className="instagram-preview">
-      <div className="instagram-grid" ref={reels} onScroll={(event) => { if (mobile) setActive(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth)); }}>
-        {posts.map(([id, title], index) => (
-          <div key={id} className="instagram-embed" inert={mobile && index !== active ? true : undefined}>
-            <div className="instagram-embed-viewport"><iframe title={`${title} Instagram post`} src={`https://www.instagram.com/p/${id}/embed/`} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>
-          </div>
-        ))}
-      </div>
-      <div className="instagram-controls" aria-label="Reel navigation">
-        <button type="button" aria-label="Previous reel" disabled={active === 0} onClick={() => move(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
-        <button type="button" aria-label="Next reel" disabled={active === posts.length - 1} onClick={() => move(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
-      </div>
+      <div className="reel-carousel">
+        <div className="reel-track" ref={reels} onScroll={updatePosition}>
+          {posts.map(([id, title, description, extension = "webp"]) => (
+            <a className="reel-card" key={id} href={`https://www.instagram.com/p/${id}/`} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${title} on Instagram`}>
+              <img src={`/images/${id}.${extension}`} alt="" loading="lazy" />
+              <span className="reel-play" aria-hidden="true">▶</span>
+              <span className="reel-caption"><strong>{title}</strong><span>{description}</span></span>
+            </a>
+          ))}
+        </div>
+        <button className="reel-arrow reel-arrow-prev" type="button" aria-label="Previous reels" disabled={position.start} onClick={() => move(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+        <button className="reel-arrow reel-arrow-next" type="button" aria-label="Next reels" disabled={position.end} onClick={() => move(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
       </div>
       <div className="instagram-action"><a className="btn" href={instagram} target="_blank" rel="noopener noreferrer"><SocialIcon name="instagram" /> Follow @blueribbonbakery7</a></div>
     </section>

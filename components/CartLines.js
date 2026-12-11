@@ -2,7 +2,7 @@ import { sizes } from "../data/site";
 import { img, money } from "../lib/storefront";
 import Step from "./Step";
 
-export default function CartLines({ cart, C, count, product }) {
+export default function CartLines({ cart, C, count, product, editCake }) {
   return (
     <>
       {cart.map((l) => (
@@ -11,7 +11,7 @@ export default function CartLines({ cart, C, count, product }) {
           <div>
             <b>{product(l.id)?.[1]}</b>
             <small>
-              {sizes[l.size]} {l.note}
+              {sizes[l.size]} {l.note} <button type="button" className="cart-edit" onClick={() => editCake(l)} aria-label={`Edit ${product(l.id)?.[1]}`}>Edit</button>
             </small>
             <Step
               value={l.qty}

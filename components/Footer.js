@@ -5,7 +5,7 @@ export default function Footer() {
   return (
       <footer className="bakery-footer">
         <div>
-          <a className="footer-brand" href="#Home">
+          <a className="footer-brand" href="/">
             <img src="/images/logo.png" alt="" />
             <span>{site.name}</span>
           </a>
@@ -29,9 +29,9 @@ export default function Footer() {
         </div>
         <div>
           <h2>Explore</h2>
-          <a href="#Cakes">Shop cakes</a>
-          <a href="#Contact">Custom cakes</a>
-          <a href="#About">Our story</a>
+          <a href="/#Cakes">Shop cakes</a>
+          <a href="/#Custom">Custom cakes</a>
+          <a href="/#About">Our story</a>
         </div>
       </footer>
   );

@@ -1,5 +1,4 @@
 import { site } from "../data/site";
-import { img } from "../lib/storefront";
 
 export default function About() {
   return (
@@ -10,7 +9,7 @@ export default function About() {
         <div className="about-divider" aria-hidden="true">✦</div>
       </div>
       <div className="about-story-image">
-        <img loading="lazy" src={img("daryaganj-bakery-display")} alt="Bakery cake and pastry display" />
+        <img loading="lazy" src="/images/shop.png" alt="Blue Ribbon Bakery storefront decorated with blue and white balloons" />
         <div className="about-image-caption"><span>BLUE RIBBON BAKERY</span><strong>Your neighbourhood bakery<br />in the heart of Old Delhi.</strong></div>
       </div>
       <div className="about-story-copy">

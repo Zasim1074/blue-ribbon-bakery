@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { img, money } from "../lib/storefront";
+import Icon from "./Icon";
 
-export default function ProductGrid({ items, reduceMotion, fav, heart, openCake, previewRows = false }) {
+export default function ProductGrid({ items, reduceMotion, fav, heart, openCake, add, previewRows = false }) {
   const grid = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [columns, setColumns] = useState(4);
@@ -34,6 +35,7 @@ export default function ProductGrid({ items, reduceMotion, fav, heart, openCake,
         {items.map((p, index) => (
           <motion.article
             key={p[0]}
+            className="cake-card"
             inert={collapsed && index >= columns * 2 ? true : undefined}
             whileHover={reduceMotion ? undefined : { y: -4 }}
             transition={{ duration: 0.18 }}
@@ -62,7 +64,7 @@ export default function ProductGrid({ items, reduceMotion, fav, heart, openCake,
                 Quick View
               </button>
             </div>
-            <a
+            <div className="cake-card-content"><a
               href={"#cake/" + p[0]}
               onClick={(e) => {
                 if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -73,7 +75,10 @@ export default function ProductGrid({ items, reduceMotion, fav, heart, openCake,
             >
               {p[1]}
             </a>
-            <small>{money(p[2])}</small>
+            <p>{p[3]}</p>
+            <button type="button" className="cake-card-more" onClick={() => openCake(p[0])}>View details</button>
+            <strong className="cake-card-price">{money(p[2])} <span>· 1 kg</span></strong>
+            <button type="button" className="cake-card-add" onClick={() => openCake(p[0])}><Icon name="bag" /> Add to Cart</button></div>
           </motion.article>
         ))}
       </div>

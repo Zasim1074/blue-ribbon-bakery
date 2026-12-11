@@ -2,6 +2,14 @@ import { motion } from "motion/react";
 import Icon from "./Icon";
 
 export default function Header({ reduceMotion, scrollYProgress, menu, U, M, nav, count }) {
+  function home(event) {
+    if (window.location.pathname === "/") {
+      event.preventDefault();
+      window.history.replaceState(window.history.state, "", "/");
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+      U(false);
+    }
+  }
   return (
       <header>
         {!reduceMotion && (
@@ -11,24 +19,25 @@ export default function Header({ reduceMotion, scrollYProgress, menu, U, M, nav,
             style={{ scaleX: scrollYProgress }}
           />
         )}
-        <a className="brand" href="#Home">
+        <a className="brand" href="/" onClick={home}>
           <img src="/images/logo.png" alt="" />
           <span>
             Blue Ribbon Bakery
           </span>
         </a>
         <nav className={menu ? "open" : ""}>
-          {["Home", "Shop", "Cakes", "About", "Contact"].map((x) => (
-            <a key={x} href={"#" + (x === "Shop" ? "Cakes" : x)} onClick={() => U(false)}>
-              {x}
+          {[["Home", "Home"], ["About", "About"], ["Shop", "Cakes"], ["Custom Cake", "Custom"], ["Contact", "Contact"]].map(([label, target]) => (
+            <a key={target} href={target === "Home" ? "/" : "/#" + target} onClick={target === "Home" ? home : () => U(false)}>
+              {label}
             </a>
           ))}
         </nav>
         <aside>
           {[
             ["search", "Search"],
-            ["heart", "Favourites"],
+            ["heart", "Wishlist"],
             ["bag", "Cart"],
+            ["user", "Login"],
             ["menu", "Menu"],
           ].map(([icon, label]) => (
             <button
@@ -40,11 +49,14 @@ export default function Header({ reduceMotion, scrollYProgress, menu, U, M, nav,
                   ? U(!menu)
                   : icon === "bag"
                     ? M("cart")
-                    : nav(label)
+                    : icon === "user"
+                      ? M("login")
+                      : nav(icon === "heart" ? "Favourites" : label)
               }
             >
               <Icon name={icon} />
               {icon === "bag" && count > 0 && <sup>{count}</sup>}
+              <span>{label}</span>
             </button>
           ))}
         </aside>

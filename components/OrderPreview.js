@@ -6,7 +6,7 @@ export default function OrderPreview({ order, activeSection, product }) {
     <>
         {order && activeSection === "OrderPreview" && (
           <section id="OrderPreview" className="narrow">
-            <h1>Your demo order request</h1>
+            <h1>Your order request</h1>
             <p>{order.fulfilment}</p>
             {order.items.map((item) => (
               <div className="line" key={item.key}>
@@ -23,13 +23,12 @@ export default function OrderPreview({ order, activeSection, product }) {
             ))}
             <h2>Estimated total　{money(order.total)}</h2>
             <p>
-              Open the draft in a test chat to see what the bakery would
-              receive.
+              Open the draft in WhatsApp to send it to the bakery.
             </p>
             <a className="btn" href={order.chat}>
               Open request in WhatsApp →
             </a>{" "}
-            <a href="#Cart">Edit cart</a>
+            <a href="/cart">Edit cart</a>
           </section>
         )}
     </>

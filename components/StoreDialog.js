@@ -3,11 +3,11 @@ import { sizes } from "../data/site";
 import { img, money } from "../lib/storefront";
 import Step from "./Step";
 
-export default function StoreDialog({ dialog, modal, current, M, count, lines, total, nav, view, setView, fav, selected, heart, size, S, qty, Q, note, N, add, wa }) {
+export default function StoreDialog({ dialog, modal, current, M, count, lines, total, nav, view, setView, fav, selected, heart, size, S, qty, Q, note, N, add, editingKey, wa }) {
   return (
       <dialog
         ref={dialog}
-        aria-label={modal === "cart" ? "Your cart" : current[1]}
+        aria-label={modal === "cart" ? "Your cart" : modal === "login" ? "Login" : current[1]}
         className={modal === "cart" ? "drawer" : "product-dialog"}
         onCancel={() => M("")}
         onClick={(e) => {
@@ -22,11 +22,13 @@ export default function StoreDialog({ dialog, modal, current, M, count, lines, t
             <>
               <h2>Your Cart ({count})</h2>
               {lines}
-              <h3>Subtotal　{money(total)}</h3>
-              {count > 0 && <button className="btn" onClick={() => nav("Cart")}>
+              <h3 className="drawer-subtotal">Subtotal <span className="cart-total-amount">{money(total)}</span></h3>
+              {count > 0 && <button className="btn drawer-view-cart" onClick={() => nav("Cart")}>
                 View Cart →
               </button>}
             </>
+          ) : modal === "login" ? (
+            <section><h2>Login</h2><p>Customer login is not available yet.</p></section>
           ) : (
             modal === "product" && (
               <section id="Product" className="product-sheet">
@@ -108,7 +110,7 @@ export default function StoreDialog({ dialog, modal, current, M, count, lines, t
                       className="btn"
                       onClick={() => add(current, size, qty, note)}
                     >
-                      Add to Cart
+                      {editingKey !== null ? "Save changes" : "Add to Cart"}
                     </button>{" "}
                     {wa ? <a
                       className="btn light"
